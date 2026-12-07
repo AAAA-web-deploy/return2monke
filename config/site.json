@@ -43,9 +43,9 @@
     "repository": "https://github.com/AAAA-web-deploy/return2monke.git",
     "stagingBranch": "staging",
     "productionBranch": "main",
-    "productionDomain": "trogebob.world",
+    "productionDomain": "aaaa-web-deploy.github.io/return2monke",
     "productionEnabled": false,
-    "stagingUrl": "https://trogebob.world"
+    "stagingUrl": "https://aaaa-web-deploy.github.io/return2monke/"
   },
   "seo": {
     "title": null,

@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useId, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import type { AssetRecord, SiteConfig } from "@/lib/types";
@@ -58,7 +59,7 @@ export function SiteHeader({ site, logo }: SiteHeaderProps) {
 
   return (
     <header className="site-header">
-      <a className="brand" href={onMemes ? "/" : "/#story"}>
+      <Link className="brand" href={onMemes ? "/" : "/#story"}>
         <Image
           className="brand-logo"
           src={logo.src}
@@ -70,7 +71,7 @@ export function SiteHeader({ site, logo }: SiteHeaderProps) {
           {name}
           <span className="ticker">{ticker}</span>
         </span>
-      </a>
+      </Link>
       <button
         ref={buttonRef}
         type="button"
@@ -89,15 +90,20 @@ export function SiteHeader({ site, logo }: SiteHeaderProps) {
       >
         {NAV.map((item) => {
           const current = item.id === "memes" ? onMemes : false;
-          return (
-            <a
-              key={item.id}
-              href={hrefFor(item)}
-              aria-current={current ? "page" : undefined}
-              onClick={() => setOpen(false)}
-            >
+          const href = hrefFor(item);
+          const linkProps = {
+            href,
+            "aria-current": current ? ("page" as const) : undefined,
+            onClick: () => setOpen(false),
+          };
+          return href.startsWith("#") ? (
+            <a key={item.id} {...linkProps}>
               {item.label}
             </a>
+          ) : (
+            <Link key={item.id} {...linkProps}>
+              {item.label}
+            </Link>
           );
         })}
       </nav>

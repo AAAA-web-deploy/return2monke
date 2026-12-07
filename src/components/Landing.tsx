@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { HeroArt } from "@/components/HeroArt";
 import { HistoryStation } from "@/components/HistoryStation";
 import { SiteHeader } from "@/components/SiteHeader";
@@ -49,9 +50,9 @@ export function Landing({ content }: LandingProps) {
             <a className="button" href="#story">
               {copy.hero.primaryCta}
             </a>
-            <a className="button button-ink" href="/memes">
+            <Link className="button button-ink" href="/memes">
               {copy.hero.secondaryCta}
-            </a>
+            </Link>
           </div>
         </section>
 
